@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Costruzioni Guerra Srl — Impresa Edile dal 1900</title>
+  <meta name="description" content="Costruzioni Guerra Srl, impresa di costruzioni a Roveré Veronese attiva dai primi del '900. Edilizia residenziale, industriale, ristrutturazioni e beni vincolati." />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0E0E0C;
+      --bg2: #141410;
+      --bg3: #1C1C18;
+      --text: #E8E4DC;
+      --muted: #7A7870;
+      --accent: #C8922A;
+      --accent2: #E8A830;
+      --line: #2A2A24;
+      --white: #F4F0E8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Barlow', sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.4rem 5rem;
+      transition: background 0.4s, border-color 0.4s;
+      border-bottom: 1px solid transparent;
+    }
+
+    nav.scrolled {
+      background: rgba(14,14,12,0.96);
+      border-bottom-color: var(--line);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent2); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 5rem 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(14,14,12,0.3) 0%, rgba(14,14,12,0.7) 60%, rgba(14,14,12,1) 100%),
+        url('https://www.costruzioniguerra.com/wp-content/uploads/2018/05/Scuola-Tregnago-7-750x750.jpg') center/cover no-repeat;
+    }
+
+    .hero-year {
+      position: absolute;
+      top: 50%;
+      right: 5rem;
+      transform: translateY(-50%) rotate(90deg);
+      font-family: 'Playfair Display', serif;
+      font-size: 9rem;
+      font-weight: 900;
+      color: rgba(200,146,42,0.08);
+      letter-spacing: -0.04em;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      animation: fadeUp 1s ease both;
+    }
+
+    .hero-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .hero-tag::before {
+      content: '';
+      display: block;
+      width: 2.5rem;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.2rem, 6.5vw, 6rem);
+      font-weight: 900;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.6rem;
+      color: var(--white);
+    }
+
+    h1 em { font-style: italic; color: var(--accent2); font-weight: 400; }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 480px;
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-cta { display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 2.4rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.25s;
+      font-weight: 500;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    .btn-primary:hover { background: var(--accent2); transform: translateY(-2px); }
+
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,0.2);
+      color: var(--text);
+    }
+
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── STRIP ── */
+    .strip {
+      background: var(--accent);
+      padding: 1.2rem 5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .strip-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      color: var(--bg);
+    }
+
+    .strip-item .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .strip-item .lbl {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.75;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 8rem 5rem; }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.8rem;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+
+    .gold-line {
+      width: 3rem;
+      height: 2px;
+      background: var(--accent);
+      margin-bottom: 3rem;
+    }
+
+    /* ── CHI SIAMO ── */
+    #chi-siamo {
+      background: var(--bg2);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7rem;
+      align-items: start;
+    }
+
+    .chi-text p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.9;
+      margin-bottom: 1.2rem;
+    }
+
+    .chi-text p strong { color: var(--text); font-weight: 500; }
+
+    .timeline { display: flex; flex-direction: column; gap: 0; }
+
+    .tl-item {
+      display: grid;
+      grid-template-columns: 5rem 1fr;
+      gap: 1.5rem;
+      padding: 1.8rem 0;
+      border-bottom: 1px solid var(--line);
+      transition: background 0.2s;
+    }
+
+    .tl-item:first-child { border-top: 1px solid var(--line); }
+
+    .tl-year {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent);
+      padding-top: 0.1rem;
+    }
+
+    .tl-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .tl-title {
+      font-size: 0.9rem;
+      color: var(--text);
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+    }
+
+    /* ── LAVORI ── */
+    #lavori { background: var(--bg); }
+
+    .filter-bar {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 0.5rem 1.4rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Barlow', sans-serif;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(200,146,42,0.06);
+    }
+
+    .lavori-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--line);
+    }
+
+    .lavoro-card {
+      background: var(--bg2);
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 4/3;
+      cursor: pointer;
+    }
+
+    .lavoro-card .card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+      display: block;
+    }
+
+    .lavoro-card:hover .card-img { transform: scale(1.06); }
+
+    .card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(14,14,12,0.92) 0%, rgba(14,14,12,0.2) 60%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.8rem;
+      transition: opacity 0.3s;
+    }
+
+    .card-cat {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.3;
+    }
+
+    .card-year {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    /* Placeholder colorato per le card senza immagine */
+    .card-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ── CERTIFICAZIONI ── */
+    #certificazioni {
+      background: var(--bg3);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7rem;
+      align-items: start;
+    }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--line);
+    }
+
+    .cert-item {
+      background: var(--bg2);
+      padding: 2.2rem 2rem;
+      transition: background 0.2s;
+    }
+
+    .cert-item:hover { background: var(--bg); }
+
+    .cert-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .cert-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .cert-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .cert-text p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.9;
+      margin-bottom: 1.2rem;
+    }
+
+    /* ── CONTATTI ── */
+    #contatti {
+      background: var(--bg);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7rem;
+      align-items: start;
+    }
+
+    .contact-info { display: flex; flex-direction: column; gap: 2rem; }
+
+    .contact-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .contact-row:last-child { border-bottom: none; }
+
+    .c-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .c-val {
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .c-val a {
+      color: var(--text);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .c-val a:hover { color: var(--accent2); }
+
+    .map-placeholder {
+      background: var(--bg3);
+      border: 1px solid var(--line);
+      height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 1rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg2);
+      border-top: 1px solid var(--line);
+      padding: 2rem 5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    footer p { font-size: 0.75rem; color: var(--muted); }
+
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--accent); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── HIDDEN CARD ── */
+    .lavoro-card.hidden { display: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      nav { padding: 1.2rem 2rem; }
+      .nav-links { display: none; }
+      #hero { padding: 0 2rem 4rem; }
+      section { padding: 5rem 2rem; }
+      .strip { padding: 1.2rem 2rem; }
+      #chi-siamo, #certificazioni, #contatti { grid-template-columns: 1fr; gap: 3rem; }
+      .lavori-grid { grid-template-columns: 1fr 1fr; }
+      .hero-year { display: none; }
+      footer { padding: 1.5rem 2rem; flex-direction: column; text-align: center; }
+    }
+
+    @media (max-width: 600px) {
+      .lavori-grid { grid-template-columns: 1fr; }
+      .cert-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">Costruzioni <span>Guerra</span></a>
+    <ul class="nav-links">
+      <li><a href="#chi-siamo">Chi Siamo</a></li>
+      <li><a href="#lavori">Lavori</a></li>
+      <li><a href="#certificazioni">Certificazioni</a></li>
+      <li><a href="#contatti">Contatti</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-year">1900</div>
+    <div class="hero-content">
+      <div class="hero-tag">Impresa Edile — Roveré Veronese (VR)</div>
+      <h1>Costruiamo<br><em>da oltre</em><br>un secolo.</h1>
+      <p class="hero-sub">Costruzioni Guerra Srl è una società di famiglia attiva nei primi anni del Novecento. Edilizia residenziale, industriale e restauro di beni vincolati nella provincia di Verona e non solo.</p>
+      <div class="hero-cta">
+        <a href="#lavori" class="btn btn-primary">I nostri lavori</a>
+        <a href="#contatti" class="btn btn-outline">Contattaci</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRIP NUMERI -->
+  <div class="strip">
+    <div class="strip-item">
+      <div>
+        <div class="num">100+</div>
+        <div class="lbl">Anni di storia</div>
+      </div>
+    </div>
+    <div class="strip-item">
+      <div>
+        <div class="num">IV</div>
+        <div class="lbl">Generazioni</div>
+      </div>
+    </div>
+    <div class="strip-item">
+      <div>
+        <div class="num">20+</div>
+        <div class="lbl">Dipendenti</div>
+      </div>
+    </div>
+    <div class="strip-item">
+      <div>
+        <div class="num">ISO</div>
+        <div class="lbl">9001:2015 Certificati</div>
+      </div>
+    </div>
+    <div class="strip-item">
+      <div>
+        <div class="num">SOA</div>
+        <div class="lbl">Og1 · Og2 · Og3 · Og6 · Os6</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHI SIAMO -->
+  <section id="chi-siamo">
+    <div class="chi-text reveal">
+      <p class="section-label">Chi Siamo</p>
+      <h2>Un'impresa di famiglia da oltre cent'anni</h2>
+      <div class="gold-line"></div>
+      <p>La <strong>Costruzioni Guerra Srl</strong> è una società di proprietà della famiglia Guerra, la quale dai <strong>primi anni del Novecento</strong> è impegnata nel campo delle costruzioni edili. Oggi l'impresa è amministrata dalla terza generazione, con la quarta già operativa.</p>
+      <p>La sede aziendale si trova a <strong>Roveré Veronese</strong>, in Via Grunte, su oltre <strong>12.000 mq</strong> di superficie tra uffici e capannoni. In località Dosso è presente inoltre un deposito inerti di circa 5.000 mq.</p>
+      <p>L'azienda dispone di un moderno parco macchine: autocarri pesanti, escavatori cingolati, pale gommate, sollevatori telescopici, gru a rotazione alta e automontanti. È in grado di realizzare opere con formula <strong>chiavi in mano</strong> e come <strong>general contractor</strong>.</p>
+    </div>
+    <div class="timeline reveal">
+      <p class="section-label">Tappe Storiche</p>
+      <div class="tl-item">
+        <div class="tl-year">1900</div>
+        <div>
+          <div class="tl-title">Fondazione</div>
+          <div class="tl-desc">Ettore Guerra fonda l'impresa edile in Lessinia. Chiese, scuole, acquedotti, fognature e opere di ingegneria civile.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">II Gen.</div>
+        <div>
+          <div class="tl-title">Ilario Guerra</div>
+          <div class="tl-desc">Iscrizione all'A.N.C. di Venezia. Specializzazione in lavori pubblici e restauro di edifici vincolati.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">Anni '90</div>
+        <div>
+          <div class="tl-title">Alberto e Flavio Guerra</div>
+          <div class="tl-desc">Ingresso della terza generazione. Espansione del mercato e consolidamento della struttura aziendale.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2000</div>
+        <div>
+          <div class="tl-title">Attestazione SOA</div>
+          <div class="tl-desc">Raggiungimento dell'attestazione SOA per categorie Og1, Og2 e Os24.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2003</div>
+        <div>
+          <div class="tl-title">ISO 9001</div>
+          <div class="tl-desc">Certificazione UNI EN ISO 9001, oggi aggiornata alla versione 2015.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">IV Gen.</div>
+        <div>
+          <div class="tl-title">Riccardo, Alessia e Nicola</div>
+          <div class="tl-desc">La quarta generazione entra in azienda: ufficio tecnico, amministrazione e informatica.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAVORI -->
+  <section id="lavori">
+    <div class="reveal">
+      <p class="section-label">Realizzazioni</p>
+      <h2>I nostri progetti</h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="filter-bar reveal">
+      <button class="filter-btn active" data-filter="tutti">Tutti</button>
+      <button class="filter-btn" data-filter="nuovo">Nuovo</button>
+      <button class="filter-btn" data-filter="industriale">Industriale</button>
+      <button class="filter-btn" data-filter="ristrutturazioni">Ristrutturazioni</button>
+    </div>
+    <div class="lavori-grid reveal">
+
+      <div class="lavoro-card" data-cat="nuovo">
+        <img class="card-img" src="https://www.costruzioniguerra.com/wp-content/uploads/2018/09/Scuola-Nuvolera-3-750x750.png" alt="Scuola di Nuvolera" loading="lazy" />
+        <div class="card-overlay">
+          <div class="card-cat">Nuovo</div>
+          <div class="card-title">Scuola di Nuvolera (BS)</div>
+          <div class="card-year">2008 — Consegnata in 461 gg su 540 previsti</div>
+        </div>
+      </div>
+
+      <div class="lavoro-card" data-cat="nuovo">
+        <img class="card-img" src="https://www.costruzioniguerra.com/wp-content/uploads/2018/05/Scuola-Tregnago-7-750x750.jpg" alt="Polo Scolastico Tregnago" loading="lazy" />
+        <div class="card-overlay">
+          <div class="card-cat">Nuovo</div>
+          <div class="card-title">Polo Scolastico di Tregnago (VR)</div>
+          <div class="card-year">2011 — Durata lavori 531 gg</div>
+        </div>
+      </div>
+
+      <div class="lavoro-card" data-cat="nuovo">
+        <img class="card-img" src="https://www.costruzioniguerra.com/wp-content/uploads/2018/03/Migross-Grezzana-4-750x750.jpg" alt="Supermercato Migross Grezzana" loading="lazy" />
+        <div class="card-overlay">
+          <div class="card-cat">Nuovo</div>
+          <div class="card-title">Supermercato Migross — Grezzana</div>
+          <div class="card-year">2016</div>
+        </div>
+      </div>
+
+      <div class="lavoro-card" data-cat="nuovo">
+        <img class="card-img" src="https://www.costruzioniguerra.com/wp-content/uploads/2018/02/Villa-Lessinia-3-750x750.jpg" alt="Villa Singola Lessinia" loading="lazy" />
+        <div class="card-overlay">
+          <div class="card-cat">Nuovo</div>
+          <div class="card-title">Villa Singola in Lessinia</div>
+          <div class="card-year">2018</div>
+        </div>
+      </div>
+
+      <div class="lavoro-card" data-cat="nuovo">
+        <img class="card-img" src="https://www.costruzioniguerra.com/wp-content/uploads/2018/02/Villa-Lago-di-Garda-1-750x750.jpg" alt="Villa Lago di Garda" loading="lazy" />
+        <div class="card-overlay">
+          <div class="card-cat">Nuovo</div>
+          <div class="card-title">Villa sul Lago di Garda</div>
+          <div class="card-year">2018</div>
+        </div>
+      </div>
+
+      <div class="lavoro-card" data-cat="ristrutturazioni">
+        <img class="card-img" src="https://www.costruzioniguerra.com/wp-content/uploads/2018/01/Villa-Sigurt%C3%A0-1-750x750.jpg" alt="Villa Sigurtà" loading="lazy" />
+        <div class="card-overlay">
+          <div class="card-cat">Ristrutturazioni / Beni Vincolati</div>
+          <div class="card-title">Villa Sigurtà — Valeggio sul Mincio</div>
+          <div class="card-year">2018</div>
+        </div>
+      </div>
+
+      <div class="lavoro-card" data-cat="industriale">
+        <img class="card-img" src="https://www.costruzioniguerra.com/wp-content/uploads/2018/05/FB_Forno_Immagine2015_fb_forno_dx_mini-750x750.jpg" alt="Forno Bonomi Ampliamento" loading="lazy" />
+        <div class="card-overlay">
+          <div class="card-cat">Industriale</div>
+          <div class="card-title">Forno Bonomi S.p.A. — Ampliamento</div>
+          <div class="card-year">2009–2010 — Durata 9 mesi</div>
+        </div>
+      </div>
+
+      <div class="lavoro-card" data-cat="industriale">
+        <img class="card-img" src="https://www.costruzioniguerra.com/wp-content/uploads/2018/05/tardini-2-750x750.jpg" alt="Tardini HBS" loading="lazy" />
+        <div class="card-overlay">
+          <div class="card-cat">Industriale</div>
+          <div class="card-title">Tardini H.B.S. Srl</div>
+          <div class="card-year">2008 — 9.350 mq coperti</div>
+        </div>
+      </div>
+
+      <div class="lavoro-card" data-cat="industriale">
+        <img class="card-img" src="https://www.costruzioniguerra.com/wp-content/uploads/2018/04/Conforti-Spa-4-750x750.jpg" alt="Conforti SpA" loading="lazy" />
+        <div class="card-overlay">
+          <div class="card-cat">Industriale</div>
+          <div class="card-title">Conforti S.p.A.</div>
+          <div class="card-year">2013</div>
+        </div>
+      </div>
+
+      <div class="lavoro-card" data-cat="industriale">
+        <img class="card-img" src="https://www.costruzioniguerra.com/wp-content/uploads/2018/03/facciata_capanone-750x750.jpg" alt="Stocchero Attilio" loading="lazy" />
+        <div class="card-overlay">
+          <div class="card-cat">Industriale</div>
+          <div class="card-title">Stocchero Attilio S.r.l.</div>
+          <div class="card-year">2015</div>
+        </div>
+      </div>
+
+      <div class="lavoro-card" data-cat="industriale">
+        <img class="card-img" src="https://www.costruzioniguerra.com/wp-content/uploads/2018/02/Forno-Bonomi-Rover%C3%A8-3-750x750.jpg" alt="Forno Bonomi Roveré" loading="lazy" />
+        <div class="card-overlay">
+          <div class="card-cat">Industriale</div>
+          <div class="card-title">Forno Bonomi S.p.A. — Roveré Veronese</div>
+          <div class="card-year">2017–2018</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CERTIFICAZIONI -->
+  <section id="certificazioni">
+    <div class="cert-text reveal">
+      <p class="section-label">Qualità e Affidabilità</p>
+      <h2>Certificazioni e qualificazioni</h2>
+      <div class="gold-line"></div>
+      <p>Costruzioni Guerra opera nel pieno rispetto delle normative vigenti e ha ottenuto le principali certificazioni di settore, a garanzia della qualità del lavoro svolto.</p>
+      <p>Dal 2016 la società fa parte del <strong>Consorzio Stabile Europeo</strong> e dispone di un Modello Organizzativo Asseverato con Organismo di Vigilanza interno.</p>
+    </div>
+    <div class="cert-grid reveal">
+      <div class="cert-item">
+        <div class="cert-icon">🏅</div>
+        <div class="cert-name">ISO 9001:2015</div>
+        <div class="cert-desc">Sistema di gestione qualità certificato UNI EN ISO 9001:2015 con DNV.</div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon">📋</div>
+        <div class="cert-name">Attestazione SOA</div>
+        <div class="cert-desc">Categorie: Og1 cl. VI · Og2 cl. IV · Og3 cl. III-bis · Og6 cl. I · Os6 cl. II</div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon">🏗️</div>
+        <div class="cert-name">Attestato di Asservazione</div>
+        <div class="cert-desc">Attestato di asservazione disponibile su richiesta.</div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon">✅</div>
+        <div class="cert-name">DURC Regolare</div>
+        <div class="cert-desc">Documento Unico di Regolarità Contributiva sempre in regola.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATTI -->
+  <section id="contatti">
+    <div class="reveal">
+      <p class="section-label">Dove Siamo</p>
+      <h2>Contatti</h2>
+      <div class="gold-line"></div>
+      <div class="contact-info">
+        <div class="contact-row">
+          <span class="c-label">Sede legale e operativa</span>
+          <span class="c-val">Via Grunte, 10 — Roveré Veronese (VR)</span>
+        </div>
+        <div class="contact-row">
+          <span class="c-label">Telefono</span>
+          <span class="c-val">
+            <a href="tel:+390457835536">045 783 55 36</a> /
+            <a href="tel:+390456517133">045 65 17 133</a> (r.a.)
+          </span>
+        </div>
+        <div class="contact-row">
+          <span class="c-label">Partita IVA</span>
+          <span class="c-val">03091960231</span>
+        </div>
+        <div class="contact-row">
+          <span class="c-label">Deposito inerti</span>
+          <span class="c-val">Località Dosso — Roveré Veronese (VR) — circa 5.000 mq</span>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="map-placeholder">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        <p>Roveré Veronese (VR)</p>
+        <a href="https://maps.google.com/?q=Via+Grunte+10+Roverè+Veronese+VR" target="_blank" class="btn btn-outline" style="margin-top:0.5rem">Apri in Maps</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 Costruzioni Guerra Srl — P.IVA 03091960231</p>
+    <p>
+      <a href="#">Privacy Policy</a> &nbsp;·&nbsp;
+      <a href="#">Cookie Policy</a>
+    </p>
+  </footer>
+
+  <script>
+    // Navbar scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // Reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 100);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Filter lavori
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.lavoro-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        cards.forEach(card => {
+          if (f === 'tutti' || card.dataset.cat === f) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
